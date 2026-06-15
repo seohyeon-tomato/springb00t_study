@@ -44,6 +44,6 @@ public class Order {
     if (item.getOrder() != null)
     item.setOrder(this); // ipad의 주문 번호를 order123으로 세팅한다.
   }
-
+//test
 
 }
