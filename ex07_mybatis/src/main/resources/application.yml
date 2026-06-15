@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: ex07_mybatis
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mybatis_db?serverTimezone=Asia/Seoul
+    username: root
+    password: 1111
+  sql:
+    init:
+      mode: always #앱 구동 시 초기 스크립트(schema.sql, data.sql) 항상 실행
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true  #user_id -> userId
+  
+  #com.example.mybatis.dto.User -> User로만 적어도 알아듣게 하는 설정
+  type-aliases-package: com.example.mybatis.domain
+
+  #xml 을 어디에 만들지 mapper 하는 작업(다 resources로 넘길거임)
+  #mapper-locations:
+  #- mapper/user.xml
+  #- mapper/post.xml
+
+  mapper-locations: classpath:mapper/*.xml
+   
